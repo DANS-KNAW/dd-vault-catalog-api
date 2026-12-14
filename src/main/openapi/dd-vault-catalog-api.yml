@@ -105,6 +105,26 @@ paths:
           description: invalid input, object invalid
         409:
           description: dataset already exists
+    delete:
+      operationId: deleteDataset
+      summary: Delete a dataset
+      description: >
+        Deletes a dataset record, together with all its version exports. Before deleting, the service writes an SQL script that restores the deleted
+        records. All restore scripts are written to one fixed directory on the server, which is set in the configuration of the service. Deleting is
+        disabled by default; it must be enabled in the configuration of the service.
+      parameters:
+        - name: nbn
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        204:
+          description: Dataset deleted
+        403:
+          description: Deleting is disabled in the configuration of the service
+        404:
+          description: Dataset not found
   /dataset:
     get:
       operationId: getDatasetBySwordToken
@@ -177,7 +197,10 @@ paths:
     delete:
       operationId: deleteVersionExport
       summary: Delete a version export
-      description: Deletes a version export record. If it is the only version export for the parent dataset, the parent dataset is also deleted.
+      description: >
+        Deletes a version export record. If it is the only version export for the parent dataset, the parent dataset is also deleted. Before deleting,
+        the service writes an SQL script that restores the deleted records. All restore scripts are written to one fixed directory on the server, which
+        is set in the configuration of the service. Deleting is disabled by default; it must be enabled in the configuration of the service.
       parameters:
         - name: nbn
           in: path
@@ -200,6 +223,8 @@ paths:
           description: Version export deleted
         400:
           description: Cannot delete non-latest version export without force
+        403:
+          description: Deleting is disabled in the configuration of the service
         404:
           description: Version export not found
 
