@@ -26,7 +26,7 @@
     </parent>
 
     <artifactId>dd-vault-catalog-api</artifactId>
-    <version>3.0.0</version>
+    <version>3.0.1-SNAPSHOT</version>
 
     <name>DD Vault Catalog API</name>
     <description>Service API definition for dd-vault-catalog</description>
@@ -35,7 +35,7 @@
     <scm>
         <connection>scm:git:https://github.com/DANS-KNAW/dd-vault-catalog-api</connection>
         <developerConnection>scm:git:ssh://github.com/DANS-KNAW/dd-vault-catalog-api</developerConnection>
-        <tag>v3.0.0</tag>
+        <tag>HEAD</tag>
         <url>https://github.com/DANS-KNAW/dd-vault-catalog-api</url>
     </scm>
 
