@@ -110,7 +110,8 @@ paths:
       summary: Delete a dataset
       description: >
         Deletes a dataset record, together with all its version exports. Before deleting, the service writes an SQL script that restores the deleted
-        records to its restore scripts directory. Deleting is disabled by default; it must be enabled in the configuration of the service.
+        records. All restore scripts are written to one fixed directory on the server, which is set in the configuration of the service. Deleting is
+        disabled by default; it must be enabled in the configuration of the service.
       parameters:
         - name: nbn
           in: path
@@ -118,12 +119,8 @@ paths:
           schema:
             type: string
       responses:
-        200:
+        204:
           description: Dataset deleted
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DeleteResult'
         403:
           description: Deleting is disabled in the configuration of the service
         404:
@@ -202,8 +199,8 @@ paths:
       summary: Delete a version export
       description: >
         Deletes a version export record. If it is the only version export for the parent dataset, the parent dataset is also deleted. Before deleting,
-        the service writes an SQL script that restores the deleted records to its restore scripts directory. Deleting is disabled by default; it must be
-        enabled in the configuration of the service.
+        the service writes an SQL script that restores the deleted records. All restore scripts are written to one fixed directory on the server, which
+        is set in the configuration of the service. Deleting is disabled by default; it must be enabled in the configuration of the service.
       parameters:
         - name: nbn
           in: path
@@ -222,12 +219,8 @@ paths:
             type: boolean
             default: false
       responses:
-        200:
+        204:
           description: Version export deleted
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DeleteResult'
         400:
           description: Cannot delete non-latest version export without force
         403:
@@ -433,15 +426,6 @@ components:
           items:
             $ref: '#/components/schemas/FileMeta'
 
-
-    DeleteResult:
-      type: object
-      required:
-        - restoreScript
-      properties:
-        restoreScript:
-          type: string
-          description: The path, on the server, of the SQL script that restores the deleted records
 
     UnconfirmedDatasetVersionExport:
       type: object
